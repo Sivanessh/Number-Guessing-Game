@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Number Guessing Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #74ebd5, #ACB6E5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 15px;
+            width: 350px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            padding: 10px;
+            width: 80%;
+            font-size: 16px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid gray;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            background: #333;
+            color: white;
+            cursor: pointer;
+            border-radius: 8px;
+            font-size: 16px;
+            margin: 5px;
+        }
+
+        button:hover {
+            background: #555;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        #attempts {
+            margin-top: 10px;
+            color: #444;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Number Guessing Game</h2>
+    <p>Guess a number between 1 and 10</p>
+
+    <input type="number" id="guessInput" placeholder="Enter your guess">
+
+    <br>
+
+    <button onclick="checkGuess()">Guess</button>
+    <button onclick="restartGame()">Restart</button>
+
+    <p id="message"></p>
+    <p id="attempts">Attempts: 0</p>
+</div>
+
+<script>
+    let randomNumber = Math.floor(Math.random() * 10) + 1;
+    let count = 0;
+
+    function checkGuess() {
+        let userGuess = Number(document.getElementById("guessInput").value);
+        let message = document.getElementById("message");
+        let attempts = document.getElementById("attempts");
+
+        if (!userGuess || userGuess < 1 || userGuess > 10) {
+            message.innerHTML = "Enter a valid number (1-100)";
+            message.style.color = "red";
+            return;
+        }
+
+        count++;
+        attempts.innerHTML = "Attempts: " + count;
+
+        if (userGuess === randomNumber) {
+            message.innerHTML = "🎉 Correct! You guessed it!";
+            message.style.color = "green";
+        } 
+        else if (userGuess > randomNumber) {
+            message.innerHTML = "📉 Too High! Try again.";
+            message.style.color = "orange";
+        } 
+        else {
+            message.innerHTML = "📈 Too Low! Try again.";
+            message.style.color = "blue";
+        }
+    }
+
+    function restartGame() {
+        randomNumber = Math.floor(Math.random() * 10) + 1;
+        count = 0;
+
+        document.getElementById("guessInput").value = "";
+        document.getElementById("message").innerHTML = "";
+        document.getElementById("attempts").innerHTML = "Attempts: 0";
+    }
+</script>
+
+</body>
+</html>
